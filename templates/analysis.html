@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis - Quantum Secure Blockchain</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        .analysis-page {
+
+            width: 85%;
+
+            margin: 130px auto 60px;
+
+        }
+
+
+        .page-title {
+
+            text-align: center;
+
+            color: #46b7ff;
+
+            font-size: 42px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .page-subtitle {
+
+            text-align: center;
+
+            color: #bcd8ff;
+
+            font-size: 17px;
+
+            margin-bottom: 45px;
+
+        }
+
+
+        /* =========================================
+           SUMMARY CARDS
+        ========================================= */
+
+        .summary-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+
+            margin-bottom: 40px;
+
+        }
+
+
+        .summary-card {
+
+            background: #16284b;
+
+            border:
+                1px solid
+                rgba(60,180,255,.35);
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            text-align: center;
+
+        }
+
+
+        .summary-card i {
+
+            font-size: 32px;
+
+            color: #46b7ff;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .summary-card h2 {
+
+            color: white;
+
+            margin: 5px 0;
+
+            font-size: 28px;
+
+        }
+
+
+        .summary-card p {
+
+            color: #bcd8ff;
+
+        }
+
+
+        /* =========================================
+           RANDOMNESS COMPARISON
+        ========================================= */
+
+        .comparison-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 30px;
+
+        }
+
+
+        .randomness-card {
+
+            background: #16284b;
+
+            border:
+                1px solid
+                rgba(60,180,255,.35);
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+        }
+
+
+        .randomness-card h2 {
+
+            color: #46b7ff;
+
+            text-align: center;
+
+            margin-top: 0;
+
+        }
+
+
+        .metric {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 15px 0;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,.08);
+
+        }
+
+
+        .metric:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        .metric-name {
+
+            color: #bcd8ff;
+
+        }
+
+
+        .metric-value {
+
+            color: white;
+
+            font-weight: bold;
+
+        }
+
+
+        .pass {
+
+            color: #52ff8c !important;
+
+        }
+
+
+        .fail {
+
+            color: #ff5c5c !important;
+
+        }
+
+
+        /* =========================================
+           BIT DISTRIBUTION
+        ========================================= */
+
+        .distribution-section {
+
+            margin-top: 40px;
+
+        }
+
+
+        .section-title {
+
+            color: #46b7ff;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .distribution-card {
+
+            background: #16284b;
+
+            border:
+                1px solid
+                rgba(60,180,255,.35);
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+        }
+
+
+        .bar-row {
+
+            margin: 20px 0;
+
+        }
+
+
+        .bar-label {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            color: #d5e7ff;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .bar-background {
+
+            height: 22px;
+
+            background: #0e1d38;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+        }
+
+
+        .bar {
+
+            height: 100%;
+
+            width: 0%;
+
+            background: #1597ff;
+
+            border-radius: 20px;
+
+            transition: width .7s ease;
+
+        }
+
+
+        /* =========================================
+           SECURITY ANALYSIS
+        ========================================= */
+
+        .security-section {
+
+            margin-top: 45px;
+
+        }
+
+
+        .security-card {
+
+            background: #16284b;
+
+            border:
+                1px solid
+                rgba(60,180,255,.35);
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+        }
+
+
+        .security-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .security-item {
+
+            background: #0e1d38;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            text-align: center;
+
+        }
+
+
+        .security-item i {
+
+            color: #46b7ff;
+
+            font-size: 27px;
+
+        }
+
+
+        .security-item h3 {
+
+            color: white;
+
+            margin: 10px 0;
+
+        }
+
+
+        .security-item p {
+
+            color: #bcd8ff;
+
+            margin: 0;
+
+        }
+
+
+        /* =========================================
+           EXPLANATION
+        ========================================= */
+
+        .explanation {
+
+            margin-top: 45px;
+
+            background: #16284b;
+
+            border:
+                1px solid
+                rgba(60,180,255,.35);
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+        }
+
+
+        .explanation h2 {
+
+            color: #46b7ff;
+
+        }
+
+
+        .explanation p {
+
+            color: #c8ddff;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media(max-width:900px) {
+
+            .summary-grid,
+            .security-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .comparison-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        @media(max-width:600px) {
+
+            .analysis-page {
+
+                width: 90%;
+
+            }
+
+
+            .summary-grid,
+            .security-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .page-title {
+
+                font-size: 32px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="background">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav>
+
+    <div class="logo">
+
+        <div class="logo-circle">
+
+            <i class="fa-solid fa-lock"></i>
+
+        </div>
+
+
+        <div>
+
+            <h2>
+                Quantum Secure Blockchain
+            </h2>
+
+            <p>
+                QRNG Based Secure Key Generation
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <ul>
+
+        <li>
+            <a href="/">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="/dashboard">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="/transactions-page">
+                Transactions
+            </a>
+        </li>
+
+        <li>
+            <a href="/blockchain-page">
+                Blockchain
+            </a>
+        </li>
+
+        <li>
+            <a href="/mining">
+                Mining
+            </a>
+        </li>
+
+        <li>
+            <a href="/analysis"
+               class="active">
+                Analysis
+            </a>
+        </li>
+
+        <li>
+            <a href="/about">
+                About
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="analysis-page">
+
+
+    <h1 class="page-title">
+
+        <i class="fa-solid fa-chart-column"></i>
+
+        Randomness & Security Analysis
+
+    </h1>
+
+
+    <p class="page-subtitle">
+
+        Comparison of quantum-generated and
+        classical random bit sequences.
+
+    </p>
+
+
+    <!-- =================================================
+         SUMMARY
+    ================================================== -->
+
+    <div class="summary-grid">
+
+
+        <div class="summary-card">
+
+            <i class="fa-solid fa-atom"></i>
+
+            <h2 id="quantumEntropy">
+                -
+            </h2>
+
+            <p>
+                Quantum Entropy
+            </p>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <i class="fa-solid fa-shuffle"></i>
+
+            <h2 id="classicalEntropy">
+                -
+            </h2>
+
+            <p>
+                Classical Entropy
+            </p>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+            <h2 id="entropyDifference">
+                -
+            </h2>
+
+            <p>
+                Entropy Difference
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         COMPARISON
+    ================================================== -->
+
+    <div class="comparison-grid">
+
+
+        <!-- QUANTUM -->
+
+        <div class="randomness-card">
+
+            <h2>
+
+                <i class="fa-solid fa-atom"></i>
+
+                Quantum Randomness
+
+            </h2>
+
+
+            <div class="metric">
+
+                <span class="metric-name">
+                    Entropy
+                </span>
+
+                <span
+                    id="qEntropy"
+                    class="metric-value">
+
+                    -
+
+                </span>
+
+            </div>
+
+
+            <div class="metric">
+
+                <span class="metric-name">
+                    0 Bits
+                </span>
+
+                <span
+                    id="qZeros"
+                    class="metric-value">
+
+                    -
+
+                </span>
+
+            </div>
+
+
+            <div class="metric">
+
+                <span class="metric-name">
+                    1 Bits
+                </span>
+
+                <span
+                    id="qOnes"
+                    class="metric-value">
+
+                    -
+
+                </span>
+
+            </div>
+
+
+            <div class="metric">
+
+                <span class="metric-name">
+                    Frequency Test
+                </span>
+
+                <span
+                    id="qFrequency"
+                    class="metric-value">
+
+                    -
+
+                </span>
+
+            </div>
+
+
+            <div class="metric">
+
+                <span class="metric-name">
+                    Runs Test
+                </span>
+
+                <span
+                    id="qRuns"
+                    class="metric-value">
+
+                    -
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- CLASSICAL -->
+
+        <div class="randomness-card">
+
+            <h2>
+
+                <i class="fa-solid fa-computer"></i>
+
+                Classical Randomness
+
+            </h2>
+
+
+            <div class="metric">
+
+                <span class="metric-name">
+                    Entropy
+                </span>
+
+                <span
+                    id="cEntropy"
+                    class="metric-value">
+
+                    -
+
+                </span>
+
+            </div>
+
+
+            <div class="metric">
+
+                <span class="metric-name">
+                    0 Bits
+                </span>
+
+                <span
+                    id="cZeros"
+                    class="metric-value">
+
+                    -
+
+                </span>
+
+            </div>
+
+
+            <div class="metric">
+
+                <span class="metric-name">
+                    1 Bits
+                </span>
+
+                <span
+                    id="cOnes"
+                    class="metric-value">
+
+                    -
+
+                </span>
+
+            </div>
+
+
+            <div class="metric">
+
+                <span class="metric-name">
+                    Frequency Test
+                </span>
+
+                <span
+                    id="cFrequency"
+                    class="metric-value">
+
+                    -
+
+                </span>
+
+            </div>
+
+
+            <div class="metric">
+
+                <span class="metric-name">
+                    Runs Test
+                </span>
+
+                <span
+                    id="cRuns"
+                    class="metric-value">
+
+                    -
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         BIT DISTRIBUTION
+    ================================================== -->
+
+    <div class="distribution-section">
+
+        <h2 class="section-title">
+
+            <i class="fa-solid fa-chart-bar"></i>
+
+            Bit Distribution
+
+        </h2>
+
+
+        <div class="distribution-card">
+
+
+            <h3 style="color:#46b7ff;">
+                Quantum
+            </h3>
+
+
+            <div class="bar-row">
+
+                <div class="bar-label">
+
+                    <span>
+                        0 Bits
+                    </span>
+
+                    <span id="qZeroPercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="bar-background">
+
+                    <div
+                        id="qZeroBar"
+                        class="bar">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="bar-row">
+
+                <div class="bar-label">
+
+                    <span>
+                        1 Bits
+                    </span>
+
+                    <span id="qOnePercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="bar-background">
+
+                    <div
+                        id="qOneBar"
+                        class="bar">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <h3 style="color:#46b7ff;margin-top:35px;">
+                Classical
+            </h3>
+
+
+            <div class="bar-row">
+
+                <div class="bar-label">
+
+                    <span>
+                        0 Bits
+                    </span>
+
+                    <span id="cZeroPercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="bar-background">
+
+                    <div
+                        id="cZeroBar"
+                        class="bar">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="bar-row">
+
+                <div class="bar-label">
+
+                    <span>
+                        1 Bits
+                    </span>
+
+                    <span id="cOnePercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="bar-background">
+
+                    <div
+                        id="cOneBar"
+                        class="bar">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SECURITY
+    ================================================== -->
+
+    <div class="security-section">
+
+
+        <h2 class="section-title">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            Security Analysis
+
+        </h2>
+
+
+        <div class="security-card">
+
+
+            <div class="security-grid">
+
+
+                <div class="security-item">
+
+                    <i class="fa-solid fa-key"></i>
+
+                    <h3>
+                        256-bit Key
+                    </h3>
+
+                    <p>
+                        secp256k1 private key
+                    </p>
+
+                </div>
+
+
+                <div class="security-item">
+
+                    <i class="fa-solid fa-atom"></i>
+
+                    <h3>
+                        Quantum Randomness
+                    </h3>
+
+                    <p>
+                        Quantum circuit based generation
+                    </p>
+
+                </div>
+
+
+                <div class="security-item">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <h3>
+                        Entropy
+                    </h3>
+
+                    <p>
+                        Shannon entropy evaluation
+                    </p>
+
+                </div>
+
+
+                <div class="security-item">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                    <h3>
+                        Statistical Tests
+                    </h3>
+
+                    <p>
+                        Frequency and Runs tests
+                    </p>
+
+                </div>
+
+
+                <div class="security-item">
+
+                    <i class="fa-brands fa-ethereum"></i>
+
+                    <h3>
+                        Ethereum
+                    </h3>
+
+                    <p>
+                        Sepolia test network
+                    </p>
+
+                </div>
+
+
+                <div class="security-item">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <h3>
+                        Key Unpredictability
+                    </h3>
+
+                    <p>
+                        Randomness supports key unpredictability
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         EXPLANATION
+    ================================================== -->
+
+    <div class="explanation">
+
+        <h2>
+            How the Analysis Works
+        </h2>
+
+
+        <p>
+
+            The system generates a quantum random bit
+            sequence and evaluates its statistical
+            characteristics using Shannon entropy,
+            frequency testing and runs testing.
+
+        </p>
+
+
+        <p>
+
+            A classical random sequence generated using
+            a cryptographically secure random source is
+            evaluated using the same metrics. The results
+            are displayed side-by-side to provide a
+            quantitative comparison.
+
+        </p>
+
+
+        <p>
+
+            The generated 256-bit value is used as the
+            basis for an Ethereum secp256k1 wallet.
+            The wallet can then sign and broadcast
+            transactions on the Ethereum Sepolia
+            test network.
+
+        </p>
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+async function loadAnalysis() {
+
+    try {
+
+        const response =
+            await fetch("/analysis-data");
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Analysis:",
+            data
+        );
+
+
+        if (!data.success) {
+
+            console.error(
+                data.message
+            );
+
+            return;
+
+        }
+
+
+        const quantum =
+            data.quantum;
+
+
+        const classical =
+            data.classical;
+
+
+        /* =========================================
+           QUANTUM
+        ========================================= */
+
+        if (quantum) {
+
+            document.getElementById(
+                "quantumEntropy"
+            ).innerText =
+                quantum.entropy ?? "-";
+
+
+            document.getElementById(
+                "qEntropy"
+            ).innerText =
+                quantum.entropy ?? "-";
+
+
+            document.getElementById(
+                "qZeros"
+            ).innerText =
+                quantum.zeros ?? "-";
+
+
+            document.getElementById(
+                "qOnes"
+            ).innerText =
+                quantum.ones ?? "-";
+
+
+            setTestResult(
+                "qFrequency",
+                quantum.frequency_status
+            );
+
+
+            setTestResult(
+                "qRuns",
+                quantum.runs_status
+            );
+
+        }
+
+
+        /* =========================================
+           CLASSICAL
+        ========================================= */
+
+        if (classical) {
+
+            document.getElementById(
+                "classicalEntropy"
+            ).innerText =
+                classical.entropy ?? "-";
+
+
+            document.getElementById(
+                "cEntropy"
+            ).innerText =
+                classical.entropy ?? "-";
+
+
+            document.getElementById(
+                "cZeros"
+            ).innerText =
+                classical.zeros ?? "-";
+
+
+            document.getElementById(
+                "cOnes"
+            ).innerText =
+                classical.ones ?? "-";
+
+
+            setTestResult(
+                "cFrequency",
+                classical.frequency_status
+            );
+
+
+            setTestResult(
+                "cRuns",
+                classical.runs_status
+            );
+
+        }
+
+
+        /* =========================================
+           DIFFERENCE
+        ========================================= */
+
+        if (
+            data.entropy_difference !==
+            undefined
+        ) {
+
+            document.getElementById(
+                "entropyDifference"
+            ).innerText =
+                data.entropy_difference;
+
+        }
+
+
+        /* =========================================
+           BIT DISTRIBUTION
+        ========================================= */
+
+        updateBars(
+            "qZeroBar",
+            "qZeroPercent",
+            quantum?.zeros,
+            quantum?.zeros + quantum?.ones
+        );
+
+
+        updateBars(
+            "qOneBar",
+            "qOnePercent",
+            quantum?.ones,
+            quantum?.zeros + quantum?.ones
+        );
+
+
+        updateBars(
+            "cZeroBar",
+            "cZeroPercent",
+            classical?.zeros,
+            classical?.zeros + classical?.ones
+        );
+
+
+        updateBars(
+            "cOneBar",
+            "cOnePercent",
+            classical?.ones,
+            classical?.zeros + classical?.ones
+        );
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "Analysis loading error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =============================================
+   TEST STATUS
+============================================= */
+
+function setTestResult(
+    elementId,
+    value
+) {
+
+    const element =
+        document.getElementById(
+            elementId
+        );
+
+
+    if (!element) {
+        return;
+    }
+
+
+    element.innerText =
+        value ?? "-";
+
+
+    element.classList.remove(
+        "pass",
+        "fail"
+    );
+
+
+    if (value === "PASS") {
+
+        element.classList.add(
+            "pass"
+        );
+
+    }
+
+    else if (value === "FAIL") {
+
+        element.classList.add(
+            "fail"
+        );
+
+    }
+
+}
+
+
+/* =============================================
+   UPDATE BARS
+============================================= */
+
+function updateBars(
+    barId,
+    percentId,
+    value,
+    total
+) {
+
+    if (
+        value === undefined ||
+        total === undefined ||
+        !total
+    ) {
+
+        return;
+
+    }
+
+
+    const percentage =
+        (Number(value) / Number(total)) * 100;
+
+
+    document.getElementById(
+        barId
+    ).style.width =
+        percentage + "%";
+
+
+    document.getElementById(
+        percentId
+    ).innerText =
+        percentage.toFixed(2) + "%";
+
+}
+
+
+/* =============================================
+   INITIAL LOAD
+============================================= */
+
+loadAnalysis();
+
+
+/* =============================================
+   REFRESH
+============================================= */
+
+setInterval(
+    loadAnalysis,
+    10000
+);
+
+</script>
+
+
+</body>
+
+</html>

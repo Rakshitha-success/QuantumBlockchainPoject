@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mining - Quantum Secure Blockchain</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        .mining-page {
+
+            width: 85%;
+
+            margin: 140px auto 70px;
+
+        }
+
+        .mining-title {
+
+            text-align: center;
+
+            color: #46b8ff;
+
+            font-size: 45px;
+
+            margin-bottom: 45px;
+
+        }
+
+        .mining-card {
+
+            background: #16284b;
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            margin-bottom: 30px;
+
+            border: 1px solid
+                rgba(60,180,255,.35);
+
+        }
+
+        .mining-card h2 {
+
+            color: #46b8ff;
+
+            margin-bottom: 25px;
+
+        }
+
+        .mining-card label {
+
+            display: block;
+
+            color: white;
+
+            margin-bottom: 10px;
+
+            font-weight: bold;
+
+        }
+
+        .mining-card input {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 17px;
+
+            margin-bottom: 20px;
+
+            background: #08162e;
+
+            border: 1px solid
+                rgba(60,180,255,.25);
+
+            border-radius: 10px;
+
+            color: white;
+
+            font-size: 16px;
+
+        }
+
+        .mining-card input:focus {
+
+            outline: none;
+
+            border-color: #46b8ff;
+
+        }
+
+        #mineButton {
+
+            width: 100%;
+
+            padding: 17px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #2998f5;
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+        }
+
+        #mineButton:hover {
+
+            background: #1687e8;
+
+        }
+
+        #mineButton:disabled {
+
+            opacity: .6;
+
+            cursor: not-allowed;
+
+        }
+
+        #miningResult {
+
+            color: #c9ddf5;
+
+            line-height: 1.8;
+
+        }
+
+        .success {
+
+            color: #00ff88;
+
+            font-weight: bold;
+
+        }
+
+        .error {
+
+            color: #ff5555;
+
+            font-weight: bold;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     BACKGROUND
+========================================= -->
+
+<div class="background">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+
+<!-- =========================================
+     NAVIGATION
+========================================= -->
+
+<nav>
+
+    <div class="logo">
+
+        <div class="logo-circle">
+
+            <i class="fa-solid fa-cube"></i>
+
+        </div>
+
+        <div>
+
+            <h2>
+                Quantum Secure Blockchain
+            </h2>
+
+            <p>
+                Mining Module
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/dashboard">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="/transactions-page">
+                Transactions
+            </a>
+        </li>
+
+        <li>
+            <a href="/blockchain-page">
+                Blockchain
+            </a>
+        </li>
+
+        <li>
+            <a href="/mining"
+               class="active">
+                Mining
+            </a>
+        </li>
+
+        <li>
+            <a href="/analysis">
+                Analysis
+            </a>
+        </li>
+
+        <li>
+            <a href="/about">
+                About
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =========================================
+     MINING PAGE
+========================================= -->
+
+<section class="mining-page">
+
+
+    <h1 class="mining-title">
+
+        <i class="fa-solid fa-hammer"></i>
+
+        Mine Pending Transactions
+
+    </h1>
+
+
+    <!-- =====================================
+         MINER FORM
+    ====================================== -->
+
+    <div class="mining-card">
+
+        <h2>
+            <i class="fa-solid fa-person-digging"></i>
+            Mining
+        </h2>
+
+
+        <label for="miner">
+
+            Miner Wallet Address
+
+        </label>
+
+
+        <input
+            type="text"
+            id="miner"
+            placeholder="Enter Miner Wallet Address"
+        >
+
+
+        <button id="mineButton">
+
+            <i class="fa-solid fa-hammer"></i>
+
+            Mine Block
+
+        </button>
+
+    </div>
+
+
+    <!-- =====================================
+         RESULT
+    ====================================== -->
+
+    <div class="mining-card">
+
+        <h2>
+
+            <i class="fa-solid fa-square-poll-vertical"></i>
+
+            Mining Result
+
+        </h2>
+
+
+        <div id="miningResult">
+
+            No Mining Yet
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+const miner =
+    document.getElementById("miner");
+
+const mineButton =
+    document.getElementById("mineButton");
+
+const miningResult =
+    document.getElementById("miningResult");
+
+
+// ==========================================
+// LOAD CURRENT WALLET
+// ==========================================
+
+async function loadCurrentWallet() {
+
+    try {
+
+        const response =
+            await fetch("/current-wallet");
+
+        const data =
+            await response.json();
+
+        if (data.success) {
+
+            miner.value =
+                data.wallet_address;
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Wallet loading error:",
+            error
+        );
+
+    }
+
+}
+
+
+// ==========================================
+// MINE BLOCK
+// ==========================================
+
+mineButton.addEventListener(
+    "click",
+    async function() {
+
+        const minerAddress =
+            miner.value.trim();
+
+
+        if (minerAddress === "") {
+
+            alert(
+                "Please generate a quantum wallet first."
+            );
+
+            return;
+
+        }
+
+
+        mineButton.disabled = true;
+
+        mineButton.innerText =
+            "Mining...";
+
+
+        miningResult.innerHTML =
+            "Mining block. Please wait...";
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/mine",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body: JSON.stringify({
+
+                            miner:
+                                minerAddress
+
+                        })
+
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (
+                !response.ok ||
+                data.success === false
+            ) {
+
+                miningResult.innerHTML = `
+
+                    <p class="error">
+
+                        ❌ ${data.message ||
+                        "Mining failed."}
+
+                    </p>
+
+                `;
+
+                return;
+
+            }
+
+
+            miningResult.innerHTML = `
+
+                <p class="success">
+
+                    ✓ Block mined successfully!
+
+                </p>
+
+                <p>
+
+                    <strong>
+                        Block Number:
+                    </strong>
+
+                    ${data.block}
+
+                </p>
+
+                <p>
+
+                    <strong>
+                        Mining Time:
+                    </strong>
+
+                    ${data.mining_time}
+
+                </p>
+
+            `;
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Mining error:",
+                error
+            );
+
+
+            miningResult.innerHTML = `
+
+                <p class="error">
+
+                    ❌ Unable to connect
+                    to the blockchain server.
+
+                </p>
+
+            `;
+
+        }
+
+
+        finally {
+
+            mineButton.disabled = false;
+
+            mineButton.innerHTML = `
+
+                <i class="fa-solid fa-hammer"></i>
+
+                Mine Block
+
+            `;
+
+        }
+
+    }
+);
+
+
+// ==========================================
+// INITIAL LOAD
+// ==========================================
+
+loadCurrentWallet();
+
+</script>
+
+
+</body>
+
+</html>

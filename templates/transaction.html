@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Transactions</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+<div class="logo-circle">
+<i class="fa-solid fa-lock"></i>
+</div>
+
+<div>
+<h2>Quantum Secure Blockchain</h2>
+<p>QRNG Based Secure Key Generation</p>
+</div>
+
+</div>
+
+<ul>
+
+    <li><a href="/">Home</a></li>
+
+    <li><a href="/dashboard">Dashboard</a></li>
+
+    <li><a href="/transactions-page">Transactions</a></li>
+
+    <li><a href="/blockchain-page">Blockchain</a></li>
+
+    <li><a href="/analysis">Analysis</a></li>
+
+    <li><a href="/about">About</a></li>
+
+</ul>
+
+</nav>
+
+<section class="transaction-page">
+
+<h1>💸 Blockchain Transactions</h1>
+
+<div class="transaction-card">
+
+<input
+id="sender"
+type="text"
+placeholder="Generate a quantum wallet first"
+readonly>
+
+<input
+id="receiver"
+type="text"
+placeholder="Receiver Wallet Address">
+
+<input
+id="amount"
+type="number"
+placeholder="Amount">
+
+<button id="sendTransaction">
+
+Send Transaction
+
+</button>
+
+</div>
+
+<div class="history">
+
+<h2>Transaction History</h2>
+
+<div id="history">
+
+No Transactions Yet
+
+</div>
+
+</div>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/transaction.js') }}"></script>
+
+<div class="transaction-card">
+
+    <h2>
+        Real Ethereum Sepolia Transaction
+    </h2>
+
+    <p>
+        Send a test transaction to the public
+        Ethereum Sepolia test network.
+    </p>
+
+
+    <input
+        id="realReceiver"
+        type="text"
+        placeholder="Sepolia receiver address"
+    >
+
+
+    <input
+        id="realAmount"
+        type="number"
+        step="0.000001"
+        placeholder="ETH amount"
+    >
+
+
+    <button id="realSendButton">
+
+        Send Real Sepolia Transaction
+
+    </button>
+
+
+    <div id="realResult">
+
+        No real transaction yet.
+
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/transaction.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/real_transactions.js') }}"></script>
+
+</body>
+</html>

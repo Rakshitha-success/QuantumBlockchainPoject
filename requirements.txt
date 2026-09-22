@@ -1,0 +1,10 @@
+Flask
+qiskit
+qiskit-aer
+numpy
+matplotlib
+ecdsa
+web3
+python-dotenv
+eth-hash[pycryptodome]
+qiskit-ibm-runtime

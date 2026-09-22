@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Quantum vs Classical | Quantum Blockchain
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #061326;
+            color: white;
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .navbar {
+            height: 72px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 38px;
+
+            background: #050b1b;
+
+            border-bottom: 1px solid #17385d;
+        }
+
+
+        .logo {
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            flex: 1;
+        }
+
+
+        .logo-circle {
+
+            width: 48px;
+            height: 48px;
+
+            border: 2px solid #168cff;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            color: #28a5ff;
+
+            font-size: 21px;
+
+            box-shadow:
+                0 0 15px rgba(22, 140, 255, 0.25);
+        }
+
+
+        .logo-title {
+
+            font-size: 20px;
+
+            font-weight: bold;
+        }
+
+
+        .logo-subtitle {
+
+            font-size: 11px;
+
+            color: #91a9c5;
+
+            margin-top: 4px;
+        }
+
+
+        .nav {
+
+            display: flex;
+
+            gap: 34px;
+        }
+
+
+        .nav a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            padding-bottom: 7px;
+        }
+
+
+        .nav a:hover {
+
+            color: #25a5ff;
+        }
+
+
+        .nav .active {
+
+            color: #25a5ff;
+
+            border-bottom: 2px solid #25a5ff;
+        }
+
+
+        /* =========================================
+           MAIN CONTAINER
+        ========================================= */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 1250px;
+
+            margin: 38px auto 60px;
+        }
+
+
+        h1 {
+
+            font-size: 32px;
+
+            margin: 0 0 8px;
+        }
+
+
+        .subtitle {
+
+            color: #9ab0ca;
+
+            font-size: 15px;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================================
+           BUTTON
+        ========================================= */
+
+        .button {
+
+            border: none;
+
+            padding: 13px 24px;
+
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #168fff,
+                    #6347ff
+                );
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-bottom: 25px;
+        }
+
+
+        .button:hover {
+
+            opacity: 0.9;
+        }
+
+
+        /* =========================================
+           RESULT CARDS
+        ========================================= */
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .card {
+
+            background: #091b35;
+
+            border: 1px solid #173d67;
+
+            border-radius: 15px;
+
+            padding: 24px;
+
+            min-height: 210px;
+        }
+
+
+        .card h2 {
+
+            margin: 0 0 15px;
+
+            font-size: 21px;
+        }
+
+
+        .entropy-value {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            margin-bottom: 4px;
+        }
+
+
+        .difference-value {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            margin-bottom: 4px;
+        }
+
+
+        .label {
+
+            color: #9bb0c8;
+
+            font-size: 14px;
+
+            margin-bottom: 14px;
+        }
+
+
+        .bits {
+
+            font-size: 14px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .test-line {
+
+            font-size: 14px;
+
+            margin-top: 8px;
+        }
+
+
+        .pass {
+
+            color: #48f59a;
+
+            font-weight: bold;
+        }
+
+
+        .difference-description {
+
+            color: #9bb0c8;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+            margin-top: 12px;
+        }
+
+
+        /* =========================================
+           STATISTICAL RESULTS
+        ========================================= */
+
+        .details {
+
+            background: #091b35;
+
+            border: 1px solid #173d67;
+
+            border-radius: 15px;
+
+            padding: 25px;
+        }
+
+
+        .details h2 {
+
+            margin: 0 0 20px;
+
+            font-size: 22px;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+
+        th {
+
+            color: #9bb0c8;
+
+            font-weight: normal;
+
+            text-align: left;
+
+            padding: 14px;
+
+            border-bottom: 1px solid #234463;
+        }
+
+
+        td {
+
+            padding: 14px;
+
+            border-bottom: 1px solid #173553;
+
+            font-size: 14px;
+        }
+
+
+        tr:last-child td {
+
+            border-bottom: none;
+        }
+
+
+        /* =========================================
+           STATUS BADGE
+        ========================================= */
+
+        .status {
+
+            color: #48f59a;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .cards {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .nav {
+
+                display: none;
+            }
+
+
+            .container {
+
+                width: 94%;
+            }
+        }
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     NAVIGATION
+========================================= -->
+
+<div class="navbar">
+
+
+    <div class="logo">
+
+
+        <div class="logo-circle">
+
+            Q
+
+        </div>
+
+
+        <div>
+
+            <div class="logo-title">
+
+                Quantum Blockchain
+
+            </div>
+
+
+            <div class="logo-subtitle">
+
+                Secure Key Generation Framework
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="nav">
+
+
+        <a href="/">
+            Home
+        </a>
+
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+
+        <a href="/transactions-page">
+            Transactions
+        </a>
+
+
+        <a href="/blockchain">
+            Blockchain
+        </a>
+
+
+        <a href="/mining">
+            Mining
+        </a>
+
+
+        <a href="/analysis"
+           class="active">
+
+            Analysis
+
+        </a>
+
+
+        <a href="/about">
+            About
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================
+     MAIN CONTENT
+========================================= -->
+
+<div class="container">
+
+
+    <h1>
+
+        Quantum vs Classical Randomness
+
+    </h1>
+
+
+    <div class="subtitle">
+
+        Comparative analysis of entropy and
+        statistical randomness tests
+
+    </div>
+
+
+
+    <button
+        class="button"
+        onclick="runComparison()">
+
+        Run New Comparison
+
+    </button>
+
+
+
+    <!-- =========================================
+         THREE RESULT CARDS
+    ========================================= -->
+
+    <div class="cards">
+
+
+        <!-- QUANTUM -->
+
+        <div class="card">
+
+
+            <h2>
+                Quantum
+            </h2>
+
+
+            <div
+                class="entropy-value"
+                id="quantumEntropy">
+
+                —
+
+            </div>
+
+
+            <div class="label">
+
+                Shannon entropy
+
+            </div>
+
+
+            <div
+                class="bits"
+                id="quantumBits">
+
+                0 bits: — | 1 bits: —
+
+            </div>
+
+
+            <div class="test-line">
+
+                Frequency:
+
+                <span
+                    id="quantumFrequency"
+                    class="pass">
+
+                    —
+
+                </span>
+
+            </div>
+
+
+            <div class="test-line">
+
+                Runs:
+
+                <span
+                    id="quantumRuns"
+                    class="pass">
+
+                    —
+
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- CLASSICAL -->
+
+        <div class="card">
+
+
+            <h2>
+                Classical
+            </h2>
+
+
+            <div
+                class="entropy-value"
+                id="classicalEntropy">
+
+                —
+
+            </div>
+
+
+            <div class="label">
+
+                Shannon entropy
+
+            </div>
+
+
+            <div
+                class="bits"
+                id="classicalBits">
+
+                0 bits: — | 1 bits: —
+
+            </div>
+
+
+            <div class="test-line">
+
+                Frequency:
+
+                <span
+                    id="classicalFrequency"
+                    class="pass">
+
+                    —
+
+                </span>
+
+            </div>
+
+
+            <div class="test-line">
+
+                Runs:
+
+                <span
+                    id="classicalRuns"
+                    class="pass">
+
+                    —
+
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- DIFFERENCE -->
+
+        <div class="card">
+
+
+            <h2>
+                Measured Difference
+            </h2>
+
+
+            <div
+                class="difference-value"
+                id="difference">
+
+                —
+
+            </div>
+
+
+            <div class="label">
+
+                Quantum entropy − Classical entropy
+
+            </div>
+
+
+            <div class="difference-description">
+
+                Numerical difference between the
+                measured entropy values of the two
+                generated samples.
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         STATISTICAL TEST RESULTS
+    ========================================= -->
+
+    <div class="details">
+
+
+        <h2>
+
+            Statistical Test Results
+
+        </h2>
+
+
+        <table>
+
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Test
+                    </th>
+
+                    <th>
+                        Quantum
+                    </th>
+
+                    <th>
+                        Classical
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+                <!-- ENTROPY -->
+
+                <tr>
+
+                    <td>
+                        Shannon Entropy
+                    </td>
+
+                    <td
+                        id="tableQuantumEntropy">
+
+                        —
+
+                    </td>
+
+                    <td
+                        id="tableClassicalEntropy">
+
+                        —
+
+                    </td>
+
+                </tr>
+
+
+                <!-- FREQUENCY -->
+
+                <tr>
+
+                    <td>
+                        Frequency Test
+                    </td>
+
+                    <td
+                        id="tableQuantumFrequency">
+
+                        —
+
+                    </td>
+
+                    <td
+                        id="tableClassicalFrequency">
+
+                        —
+
+                    </td>
+
+                </tr>
+
+
+                <!-- RUNS -->
+
+                <tr>
+
+                    <td>
+                        Runs Test
+                    </td>
+
+                    <td
+                        id="tableQuantumRuns">
+
+                        —
+
+                    </td>
+
+                    <td
+                        id="tableClassicalRuns">
+
+                        —
+
+                    </td>
+
+                </tr>
+
+
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+
+async function runComparison() {
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                "/compare-randomness"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            alert(
+                data.message ||
+                "Comparison failed."
+            );
+
+            return;
+        }
+
+
+        const quantum =
+            data.result.quantum;
+
+
+        const classical =
+            data.result.classical;
+
+
+        const difference =
+            data.result.entropy_difference;
+
+
+
+        /* =====================================
+           QUANTUM CARD
+        ===================================== */
+
+
+        document
+            .getElementById(
+                "quantumEntropy"
+            )
+            .textContent =
+            quantum.entropy.toFixed(6);
+
+
+        document
+            .getElementById(
+                "quantumBits"
+            )
+            .textContent =
+            `0 bits: ${quantum.zeros} | 1 bits: ${quantum.ones}`;
+
+
+        document
+            .getElementById(
+                "quantumFrequency"
+            )
+            .textContent =
+            `${quantum.frequency_status} (p=${quantum.frequency_p_value.toFixed(6)})`;
+
+
+        document
+            .getElementById(
+                "quantumRuns"
+            )
+            .textContent =
+            `${quantum.runs_status} (p=${quantum.runs_p_value.toFixed(6)})`;
+
+
+
+        /* =====================================
+           CLASSICAL CARD
+        ===================================== */
+
+
+        document
+            .getElementById(
+                "classicalEntropy"
+            )
+            .textContent =
+            classical.entropy.toFixed(6);
+
+
+        document
+            .getElementById(
+                "classicalBits"
+            )
+            .textContent =
+            `0 bits: ${classical.zeros} | 1 bits: ${classical.ones}`;
+
+
+        document
+            .getElementById(
+                "classicalFrequency"
+            )
+            .textContent =
+            `${classical.frequency_status} (p=${classical.frequency_p_value.toFixed(6)})`;
+
+
+        document
+            .getElementById(
+                "classicalRuns"
+            )
+            .textContent =
+            `${classical.runs_status} (p=${classical.runs_p_value.toFixed(6)})`;
+
+
+
+        /* =====================================
+           DIFFERENCE
+        ===================================== */
+
+
+        document
+            .getElementById(
+                "difference"
+            )
+            .textContent =
+            difference.toFixed(6);
+
+
+
+        /* =====================================
+           TABLE
+        ===================================== */
+
+
+        document
+            .getElementById(
+                "tableQuantumEntropy"
+            )
+            .textContent =
+            quantum.entropy.toFixed(6);
+
+
+        document
+            .getElementById(
+                "tableClassicalEntropy"
+            )
+            .textContent =
+            classical.entropy.toFixed(6);
+
+
+        document
+            .getElementById(
+                "tableQuantumFrequency"
+            )
+            .textContent =
+            `${quantum.frequency_status} (p=${quantum.frequency_p_value.toFixed(6)})`;
+
+
+        document
+            .getElementById(
+                "tableClassicalFrequency"
+            )
+            .textContent =
+            `${classical.frequency_status} (p=${classical.frequency_p_value.toFixed(6)})`;
+
+
+        document
+            .getElementById(
+                "tableQuantumRuns"
+            )
+            .textContent =
+            `${quantum.runs_status} (p=${quantum.runs_p_value.toFixed(6)})`;
+
+
+        document
+            .getElementById(
+                "tableClassicalRuns"
+            )
+            .textContent =
+            `${classical.runs_status} (p=${classical.runs_p_value.toFixed(6)})`;
+
+    }
+
+
+    catch (error) {
+
+
+        console.error(error);
+
+
+        alert(
+            "Unable to load randomness comparison."
+        );
+
+    }
+
+}
+
+
+
+/* =========================================
+   AUTOMATIC LOAD
+========================================= */
+
+window.addEventListener(
+    "DOMContentLoaded",
+    runComparison
+);
+
+
+</script>
+
+
+</body>
+
+</html>

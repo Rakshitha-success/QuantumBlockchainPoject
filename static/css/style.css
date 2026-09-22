@@ -1,0 +1,1223 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:#050d1d;
+    color:#fff;
+    overflow-x:hidden;
+    position:relative;
+
+}
+
+/* ===========================
+   BACKGROUND
+=========================== */
+
+.background{
+
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-5;
+
+}
+
+.background span{
+
+    position:absolute;
+    width:5px;
+    height:5px;
+    background:#3ca9ff;
+    border-radius:50%;
+    box-shadow:0 0 18px #3ca9ff;
+
+}
+
+.background span:nth-child(1){
+
+    left:8%;
+    top:20%;
+
+}
+
+.background span:nth-child(2){
+
+    left:80%;
+    top:18%;
+
+}
+
+.background span:nth-child(3){
+
+    left:18%;
+    bottom:18%;
+
+}
+
+.background span:nth-child(4){
+
+    right:12%;
+    bottom:20%;
+
+}
+
+body::before{
+
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at 20% 20%,rgba(0,150,255,.20),transparent 35%),
+    radial-gradient(circle at 80% 70%,rgba(0,180,255,.18),transparent 35%);
+
+    z-index:-4;
+
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+nav{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:82px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 70px;
+
+    background:rgba(5,10,28,.92);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    z-index:1000;
+
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+}
+
+.logo-circle{
+
+    width:62px;
+    height:62px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:#42b6ff;
+
+    border:2px solid #1a8fff;
+
+    box-shadow:
+    0 0 18px rgba(0,140,255,.55),
+    inset 0 0 20px rgba(0,140,255,.25);
+
+    font-size:26px;
+
+}
+
+.logo h2{
+
+    color:#fff;
+    font-size:30px;
+    font-weight:700;
+
+}
+
+.logo p{
+
+    color:#9bb8d7;
+    font-size:16px;
+
+    margin-top:4px;
+
+}
+
+nav ul{
+
+    display:flex;
+    list-style:none;
+    gap:45px;
+
+}
+
+nav a{
+
+    text-decoration:none;
+    color:#fff;
+
+    font-size:24px;
+
+    transition:.35s;
+
+    position:relative;
+
+}
+
+nav a:hover,
+nav a.active{
+
+    color:#46b8ff;
+
+}
+
+nav a.active::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    bottom:-12px;
+
+    width:100%;
+    height:3px;
+
+    background:#39a7ff;
+
+    box-shadow:0 0 12px #39a7ff;
+
+}
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero{
+
+    width:100%;
+
+    min-height:78vh;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding-top:120px;
+
+}
+
+.hero h1{
+
+    font-size:78px;
+
+    font-weight:800;
+
+    line-height:1.08;
+
+    color:#fff;
+
+    max-width:1200px;
+
+}
+
+.hero h1 span{
+
+    display:block;
+
+    color:#57bbff;
+
+}
+
+.hero p{
+
+    margin-top:28px;
+
+    color:#d2d2d2;
+
+    font-size:31px;
+
+    max-width:980px;
+
+    line-height:1.5;
+
+}
+
+#generateBtn{
+
+    margin-top:45px;
+
+    padding:22px 65px;
+
+    border:none;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:29px;
+
+    font-weight:600;
+
+    background:linear-gradient(90deg,#188cff,#6548ff);
+
+    box-shadow:
+    0 0 25px rgba(0,150,255,.55);
+
+    transition:.35s;
+
+}
+
+#generateBtn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 0 35px rgba(0,150,255,.85);
+
+}
+/* ===================================
+   GENERATED KEY SECTION
+=================================== */
+
+.key-section{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-top:-60px;
+
+    margin-bottom:70px;
+
+}
+
+.key-card{
+
+    width:900px;
+
+    background:rgba(9,22,48,.92);
+
+    border:2px solid rgba(44,170,255,.45);
+
+    border-radius:22px;
+
+    padding:45px;
+
+    text-align:center;
+
+    box-shadow:
+    0 0 35px rgba(0,140,255,.18);
+
+}
+
+.key-card h2{
+
+    font-size:46px;
+
+    color:#45bbff;
+
+    margin-bottom:25px;
+
+}
+
+.key-card h2 i{
+
+    margin-right:12px;
+
+    color:#4cc2ff;
+
+}
+
+#generatedKey{
+
+    color:#d9f2ff;
+
+    font-size:34px;
+
+    line-height:1.8;
+
+    letter-spacing:2px;
+
+    margin-bottom:35px;
+
+    word-break:break-word;
+
+}
+
+.details{
+
+    width:78%;
+
+    margin:auto;
+
+    border:1px solid rgba(70,180,255,.30);
+
+    border-radius:16px;
+
+    padding:25px;
+
+    text-align:left;
+
+    background:rgba(0,0,0,.15);
+
+}
+
+.details div{
+
+    margin:18px 0;
+
+    font-size:28px;
+
+    color:white;
+
+}
+
+.details i{
+
+    width:35px;
+
+    color:#44b8ff;
+
+}
+
+.details strong{
+
+    color:white;
+
+}
+
+#status{
+
+    color:#52ff8c;
+
+    font-weight:bold;
+
+}
+
+#copyBtn{
+
+    margin-top:35px;
+
+    padding:18px 55px;
+
+    font-size:24px;
+
+    color:white;
+
+    cursor:pointer;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(90deg,#12c2e9,#1fa2ff);
+
+    transition:.3s;
+
+}
+
+#copyBtn:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:0 0 25px rgba(0,180,255,.6);
+
+}
+
+/* ===================================
+   STATUS CARDS
+=================================== */
+
+.cards{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:28px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:60px;
+
+}
+
+.card{
+
+    width:250px;
+
+    background:rgba(10,22,48,.95);
+
+    border:1px solid rgba(60,180,255,.35);
+
+    border-radius:18px;
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 0 25px rgba(0,170,255,.25);
+
+}
+
+.card .icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:30px;
+
+    margin-bottom:18px;
+
+}
+
+.entropy .icon{
+
+    border:2px solid #2f8cff;
+
+    color:#2f8cff;
+
+}
+
+.wallet .icon{
+
+    border:2px solid #b14cff;
+
+    color:#b14cff;
+
+}
+
+.blockchain .icon{
+
+    border:2px solid #36ff97;
+
+    color:#36ff97;
+
+}
+
+.security .icon{
+
+    border:2px solid #ffb347;
+
+    color:#ffb347;
+
+}
+
+.card h3{
+
+    font-size:34px;
+
+    margin-bottom:15px;
+
+}
+
+.card h2{
+
+    font-size:24px;
+
+    margin-bottom:12px;
+
+    color:white;
+
+}
+
+.card p{
+
+    color:#bcd8ff;
+
+    font-size:20px;
+
+}
+
+/* ===================================
+   FOOTER
+=================================== */
+
+footer{
+
+    text-align:center;
+
+    padding:30px;
+
+    color:#8eaed4;
+
+    font-size:22px;
+
+    margin-bottom:20px;
+
+}
+
+footer i{
+
+    color:#4abaff;
+
+    margin-right:8px;
+
+}
+/* ===================================
+   ANIMATIONS
+=================================== */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hero,
+.key-card,
+.card{
+    animation:fadeUp .8s ease;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+=================================== */
+
+@media(max-width:1200px){
+
+    .hero h1{
+        font-size:60px;
+    }
+
+    .hero p{
+        font-size:24px;
+    }
+
+    .key-card{
+        width:95%;
+    }
+
+    .details{
+        width:90%;
+    }
+
+}
+
+@media(max-width:992px){
+
+    nav{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+    }
+
+    .logo{
+        margin-bottom:15px;
+    }
+
+    nav ul{
+        gap:25px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero{
+        padding-top:180px;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .hero p{
+        font-size:18px;
+        width:90%;
+    }
+
+    .cards{
+        gap:20px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .hero p{
+        font-size:12px;
+    }
+
+    #generateBtn{
+        font-size:16px;
+        padding:16px 32px;
+    }
+
+    .key-card{
+        padding:25px;
+    }
+
+    .key-card h2{
+        font-size:22px;
+    }
+
+    #generatedKey{
+        font-size:14px;
+    }
+
+    .details{
+        width:100%;
+        padding:18px;
+    }
+
+    .details div{
+        font-size:14px;
+    }
+
+    .card{
+        width:90%;
+        max-width:320px;
+    }
+
+    footer{
+        font-size:12px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .hero h1{
+    font-size:58px;
+    line-height:1.15;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    nav a{
+        font-size:16px;
+    }
+
+    .logo h2{
+        font-size:20px;
+    }
+
+    .logo p{
+        font-size:12px;
+    }
+
+}
+/* =====================================
+   SCALE FIX FOR 125% DISPLAY
+===================================== */
+
+body{
+    zoom:0.82;
+}
+
+/* Hero */
+
+.hero{
+    min-height:70vh;
+    padding-top:110px;
+}
+
+.hero h1{
+    font-size:50px;
+    line-height:1.15;
+}
+
+.hero p{
+    font-size:17px;
+    margin-top:18px;
+}
+
+#generateBtn{
+    font-size:18px;
+    padding:14px 38px;
+}
+
+/* Navbar */
+
+nav{
+    height:70px;
+    padding:0 60px;
+}
+
+.logo-circle{
+    width:50px;
+    height:50px;
+    font-size:20px;
+}
+
+.logo h2{
+    font-size:22px;
+}
+
+.logo p{
+    font-size:12px;
+}
+
+nav a{
+    font-size:17px;
+}
+
+/* Key Card */
+
+.key-section{
+    margin-top:-40px;
+}
+
+.key-card{
+    width:760px;
+    padding:35px;
+}
+
+.key-card h2{
+    font-size:30px;
+}
+
+#generatedKey{
+    font-size:20px;
+}
+
+.details{
+    width:82%;
+}
+
+.details div{
+    font-size:18px;
+}
+
+#copyBtn{
+    font-size:18px;
+    padding:15px 38px;
+}
+
+/* Status Cards */
+
+.cards{
+    gap:20px;
+}
+
+.card{
+    width:220px;
+    padding:28px;
+}
+
+.card .icon{
+    width:60px;
+    height:60px;
+    font-size:24px;
+}
+
+.card h3{
+    font-size:18px;
+}
+
+.card h2{
+    font-size:15px;
+}
+
+.card p{
+    font-size:13px;
+}
+
+footer{
+    font-size:16px;
+}
+.wallet-section{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-bottom:60px;
+
+}
+
+.wallet-card{
+
+    width:90%;
+
+    max-width:900px;
+
+    background:#132544;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.wallet-card h2{
+
+    text-align:center;
+
+    color:#4dbdff;
+
+    margin-bottom:30px;
+
+}
+
+.wallet-box h3{
+
+    color:#53c8ff;
+
+    margin-top:25px;
+
+    margin-bottom:10px;
+
+}
+
+.wallet-box p{
+
+    background:#09182d;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    word-break:break-all;
+
+    font-family:Consolas, monospace;
+
+    color:#dff4ff;
+
+}
+/* ================= BLOCKCHAIN SECTION ================= */
+
+.blockchain-section{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    margin:60px 0;
+
+}
+
+.blockchain-card{
+
+    width:90%;
+
+    max-width:900px;
+
+    background:#132544;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+
+}
+
+.blockchain-card h2{
+
+    text-align:center;
+
+    color:#49b9ff;
+
+    font-size:32px;
+
+    margin-bottom:30px;
+
+}
+
+.block-item{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.block-item p{
+
+    font-size:20px;
+
+    color:white;
+
+}
+
+.block-item strong{
+
+    color:#49b9ff;
+
+}
+
+.hash-box{
+
+    background:#0b1930;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    color:#9fdcff;
+
+    font-family:Consolas, monospace;
+
+    word-break:break-all;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    line-height:1.6;
+
+}
+
+#blockStatus{
+
+    color:#47ff8c;
+
+    font-weight:bold;
+
+}
+/* ================= TRANSACTIONS ================= */
+
+.transaction-page{
+
+    width:80%;
+    margin:140px auto;
+}
+
+.transaction-page h1{
+
+    text-align:center;
+    color:#46b7ff;
+    margin-bottom:40px;
+}
+
+.transaction-card{
+
+    background:#16284b;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+    margin-bottom:40px;
+}
+
+.transaction-card input{
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    background:#09172e;
+
+    color:white;
+}
+
+.transaction-card button{
+
+    background:#2997ff;
+
+    color:white;
+
+    border:none;
+
+    padding:18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:20px;
+}
+
+.history{
+
+    background:#16284b;
+
+    padding:30px;
+
+    border-radius:20px;
+}
+
+.history h2{
+
+    color:#46b7ff;
+
+    margin-bottom:25px;
+}
+
+.transaction-item{
+
+    background:#09172e;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    margin-bottom:20px;
+}
+
+.transaction-item p{
+
+    margin:8px 0;
+}
+/* ================= BLOCKCHAIN EXPLORER ================= */
+
+.explorer{
+
+    width:85%;
+
+    margin:140px auto;
+
+}
+
+.explorer h1{
+
+    text-align:center;
+
+    font-size:42px;
+
+    color:#46b7ff;
+
+    margin-bottom:50px;
+
+}
+
+.block-card{
+
+    background:#16284b;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    margin-bottom:40px;
+
+    border:1px solid #1d6fd0;
+
+    box-shadow:0 0 20px rgba(0,140,255,.12);
+
+}
+
+.block-card h2{
+
+    color:#46b7ff;
+
+    margin-bottom:25px;
+
+}
+
+.block-card p{
+
+    color:white;
+
+    font-weight:bold;
+
+    margin-top:18px;
+
+    margin-bottom:8px;
+
+}
+
+.hash-box{
+
+    background:#09172e;
+
+    color:#9dd5ff;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    word-break:break-all;
+
+    font-size:14px;
+
+}
+
+.block-data{
+
+    background:#09172e;
+
+    color:#7dffba;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    overflow:auto;
+
+    margin-top:10px;
+
+}

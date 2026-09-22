@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>About - Quantum Secure Blockchain</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+.about-page {
+
+    width: 82%;
+
+    margin: 140px auto 70px;
+
+}
+
+.about-title {
+
+    text-align: center;
+
+    color: #46b8ff;
+
+    font-size: 48px;
+
+    margin-bottom: 45px;
+
+}
+
+.about-card {
+
+    background: #16284b;
+
+    border: 1px solid
+        rgba(60,180,255,.35);
+
+    border-radius: 20px;
+
+    padding: 40px;
+
+    margin-bottom: 30px;
+
+    box-shadow:
+        0 0 25px
+        rgba(0,140,255,.10);
+
+}
+
+.about-card h2 {
+
+    color: #46b8ff;
+
+    font-size: 30px;
+
+    margin-bottom: 20px;
+
+}
+
+.about-card p {
+
+    color: #c9ddf5;
+
+    font-size: 19px;
+
+    line-height: 1.8;
+
+}
+
+.about-card ul {
+
+    padding-left: 25px;
+
+    color: #c9ddf5;
+
+    font-size: 18px;
+
+    line-height: 2;
+
+}
+
+.module-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+}
+
+.module {
+
+    background: #0a1730;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    border: 1px solid
+        rgba(60,180,255,.25);
+
+}
+
+.module i {
+
+    color: #46b8ff;
+
+    font-size: 32px;
+
+    margin-bottom: 15px;
+
+}
+
+.module h3 {
+
+    color: white;
+
+    margin-bottom: 10px;
+
+}
+
+.module p {
+
+    font-size: 16px;
+
+}
+
+@media(max-width:800px) {
+
+    .module-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .about-page {
+
+        width: 90%;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="background">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+
+<nav>
+
+<div class="logo">
+
+    <div class="logo-circle">
+
+        <i class="fa-solid fa-lock"></i>
+
+    </div>
+
+    <div>
+
+        <h2>
+            Quantum Secure Blockchain
+        </h2>
+
+        <p>
+            QRNG Based Secure Key Generation
+        </p>
+
+    </div>
+
+</div>
+
+
+<ul>
+
+<li>
+    <a href="/">Home</a>
+</li>
+
+<li>
+    <a href="/dashboard">Dashboard</a>
+</li>
+
+<li>
+    <a href="/transactions-page">Transactions</a>
+</li>
+
+<li>
+    <a href="/blockchain-page">Blockchain</a>
+</li>
+
+<li>
+    <a href="/mining">Mining</a>
+</li>
+
+<li>
+    <a href="/analysis">Analysis</a>
+</li>
+
+<li>
+    <a class="active"
+       href="/about">
+       About
+    </a>
+</li>
+
+</ul>
+
+</nav>
+
+
+<section class="about-page">
+
+
+<h1 class="about-title">
+
+    <i class="fa-solid fa-shield-halved"></i>
+
+    About the Project
+
+</h1>
+
+
+<div class="about-card">
+
+<h2>
+    Quantum Randomness-Based Secure Key Generation
+</h2>
+
+<p>
+
+This project develops a prototype framework
+for generating cryptographic keys using
+quantum randomness and integrating them
+with a blockchain transaction environment.
+
+The objective is to study whether quantum-based
+randomness can provide a strong source of
+unpredictability for blockchain key generation.
+
+</p>
+
+</div>
+
+
+<div class="about-card">
+
+<h2>
+    Project Objectives
+</h2>
+
+<ul>
+
+<li>
+Generate 256-bit cryptographic keys using
+quantum randomness.
+</li>
+
+<li>
+Compare quantum-generated randomness with
+classical cryptographic randomness.
+</li>
+
+<li>
+Evaluate randomness using statistical tests.
+</li>
+
+<li>
+Generate blockchain-compatible wallets.
+</li>
+
+<li>
+Digitally sign and verify transactions.
+</li>
+
+<li>
+Store transactions inside a blockchain.
+</li>
+
+<li>
+Analyze security against brute-force and
+key-prediction attacks.
+</li>
+
+</ul>
+
+</div>
+
+
+<div class="about-card">
+
+<h2>
+    System Modules
+</h2>
+
+
+<div class="module-grid">
+
+
+<div class="module">
+
+<i class="fa-solid fa-atom"></i>
+
+<h3>
+Quantum Randomness Generator
+</h3>
+
+<p>
+Generates random binary sequences using
+a quantum circuit and measurement.
+</p>
+
+</div>
+
+
+<div class="module">
+
+<i class="fa-solid fa-key"></i>
+
+<h3>
+Key Generation
+</h3>
+
+<p>
+Converts the generated randomness into
+a 256-bit cryptographic private key.
+</p>
+
+</div>
+
+
+<div class="module">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h3>
+Randomness Analysis
+</h3>
+
+<p>
+Evaluates entropy and statistical
+randomness using Frequency and Runs tests.
+</p>
+
+</div>
+
+
+<div class="module">
+
+<i class="fa-solid fa-wallet"></i>
+
+<h3>
+Wallet Generation
+</h3>
+
+<p>
+Uses secp256k1 elliptic-curve cryptography
+to derive public keys and wallet addresses.
+</p>
+
+</div>
+
+
+<div class="module">
+
+<i class="fa-solid fa-file-signature"></i>
+
+<h3>
+Transaction Security
+</h3>
+
+<p>
+Transactions are digitally signed and
+verified before being added to the blockchain.
+</p>
+
+</div>
+
+
+<div class="module">
+
+<i class="fa-solid fa-cubes"></i>
+
+<h3>
+Blockchain
+</h3>
+
+<p>
+Transactions are stored in linked blocks
+using hashing and proof-of-work mining.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="about-card">
+
+<h2>
+    Technology Stack
+</h2>
+
+<p>
+
+Python • Flask • Qiskit • Qiskit Aer •
+secp256k1 ECC • JavaScript • HTML • CSS •
+SHA-256 • Keccak-256
+
+</p>
+
+</div>
+
+
+</section>
+
+</body>
+
+</html>

@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Blockchain - Quantum Secure Blockchain</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        .blockchain-page {
+            width: 85%;
+            margin: 130px auto 60px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 42px;
+            color: #46b7ff;
+            margin-bottom: 12px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #bcd8ff;
+            font-size: 17px;
+            margin-bottom: 45px;
+        }
+
+        /* ================================
+           NETWORK
+        ================================= */
+
+        .network-card {
+            background: #16284b;
+            border: 1px solid rgba(60,180,255,.35);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(0,140,255,.10);
+        }
+
+        .network-card h2 {
+            color: #46b7ff;
+            margin-top: 0;
+        }
+
+        .network-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .network-item {
+            background: #0e1d38;
+            border-radius: 14px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .network-item i {
+            color: #46b7ff;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .network-item h3 {
+            color: white;
+            margin: 8px 0;
+            font-size: 22px;
+        }
+
+        .network-item p {
+            color: #bcd8ff;
+            margin: 0;
+        }
+
+        .online {
+            color: #00ff7f !important;
+        }
+
+        .offline {
+            color: #ff5c5c !important;
+        }
+
+        /* ================================
+           WALLET
+        ================================= */
+
+        .wallet-card {
+            background: #16284b;
+            border: 1px solid rgba(60,180,255,.35);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 35px;
+        }
+
+        .wallet-card h2 {
+            color: #46b7ff;
+            margin-top: 0;
+        }
+
+        .wallet-address {
+            background: #0e1d38;
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        .wallet-balance {
+            margin-top: 20px;
+            color: #52ff8c;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        /* ================================
+           SECTIONS
+        ================================= */
+
+        .section-title {
+            color: #46b7ff;
+            margin: 40px 0 20px;
+        }
+
+        /* ================================
+           BLOCKS
+        ================================= */
+
+        .blocks-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .block-card {
+            background: #16284b;
+            border: 1px solid rgba(60,180,255,.30);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 0 18px rgba(0,140,255,.08);
+        }
+
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .block-header h3 {
+            color: white;
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .block-number {
+            color: #46b7ff;
+        }
+
+        .block-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-box {
+            background: #0e1d38;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .info-box strong {
+            color: #46b7ff;
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .info-box span {
+            color: #d5e7ff;
+            font-family: monospace;
+            font-size: 13px;
+            word-break: break-all;
+        }
+
+        /* ================================
+           TRANSACTIONS
+        ================================= */
+
+        .transaction-card {
+            background: #16284b;
+            border: 1px solid rgba(60,180,255,.25);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .transaction-card p {
+            color: #c8ddff;
+            word-break: break-all;
+        }
+
+        .transaction-card strong {
+            color: #46b7ff;
+        }
+
+        .verified {
+            color: #52ff8c !important;
+            font-weight: bold;
+        }
+
+        /* ================================
+           BUTTONS
+        ================================= */
+
+        .button-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .action-button {
+            background: #1597ff;
+            border: none;
+            border-radius: 10px;
+            padding: 13px 22px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .action-button:hover {
+            background: #087dd5;
+        }
+
+        .empty {
+            background: #16284b;
+            padding: 30px;
+            border-radius: 15px;
+            color: #bcd8ff;
+            text-align: center;
+        }
+
+        @media(max-width:900px) {
+
+            .network-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .block-info {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width:600px) {
+
+            .blockchain-page {
+                width: 90%;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="background">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav>
+
+    <div class="logo">
+
+        <div class="logo-circle">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <div>
+
+            <h2>
+                Quantum Secure Blockchain
+            </h2>
+
+            <p>
+                QRNG Based Secure Key Generation
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <ul>
+
+        <li>
+            <a href="/">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="/dashboard">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="/transactions-page">
+                Transactions
+            </a>
+        </li>
+
+        <li>
+            <a href="/blockchain-page"
+               class="active">
+                Blockchain
+            </a>
+        </li>
+
+        <li>
+            <a href="/mining">
+                Mining
+            </a>
+        </li>
+
+        <li>
+            <a href="/analysis">
+                Analysis
+            </a>
+        </li>
+
+        <li>
+            <a href="/about">
+                About
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<div class="blockchain-page">
+
+
+    <h1 class="page-title">
+
+        <i class="fa-solid fa-link"></i>
+
+        Blockchain Network
+
+    </h1>
+
+
+    <p class="page-subtitle">
+
+        Monitor the local blockchain and
+        Ethereum Sepolia network.
+
+    </p>
+
+
+    <!-- =================================================
+         SEPOLIA NETWORK
+    ================================================== -->
+
+    <div class="network-card">
+
+        <h2>
+
+            <i class="fa-brands fa-ethereum"></i>
+
+            Ethereum Sepolia Network
+
+        </h2>
+
+
+        <div class="network-grid">
+
+
+            <div class="network-item">
+
+                <i class="fa-solid fa-wifi"></i>
+
+                <h3 id="networkStatus">
+                    Checking...
+                </h3>
+
+                <p>
+                    Network Status
+                </p>
+
+            </div>
+
+
+            <div class="network-item">
+
+                <i class="fa-solid fa-fingerprint"></i>
+
+                <h3 id="chainId">
+                    -
+                </h3>
+
+                <p>
+                    Chain ID
+                </p>
+
+            </div>
+
+
+            <div class="network-item">
+
+                <i class="fa-solid fa-cubes"></i>
+
+                <h3 id="latestBlock">
+                    -
+                </h3>
+
+                <p>
+                    Latest Sepolia Block
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         QUANTUM WALLET
+    ================================================== -->
+
+    <div class="wallet-card">
+
+        <h2>
+
+            <i class="fa-solid fa-wallet"></i>
+
+            Quantum Generated Wallet
+
+        </h2>
+
+
+        <div class="wallet-address"
+             id="walletAddress">
+
+            Loading wallet...
+
+        </div>
+
+
+        <div class="wallet-balance">
+
+            <i class="fa-brands fa-ethereum"></i>
+
+            <span id="walletBalance">
+                Checking...
+            </span>
+
+            ETH
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         LOCAL BLOCKCHAIN
+    ================================================== -->
+
+    <h2 class="section-title">
+
+        <i class="fa-solid fa-cubes"></i>
+
+        Local Blockchain
+
+    </h2>
+
+
+    <div id="blocksContainer"
+         class="blocks-container">
+
+        <div class="empty">
+            Loading blockchain...
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         TRANSACTIONS
+    ================================================== -->
+
+    <h2 class="section-title">
+
+        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+        Local Blockchain Transactions
+
+    </h2>
+
+
+    <div id="transactionContainer">
+
+        <div class="empty">
+            Loading transactions...
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         ACTION BUTTONS
+    ================================================== -->
+
+    <div class="button-row">
+
+        <button
+            class="action-button"
+            onclick="loadBlockchain()">
+
+            <i class="fa-solid fa-rotate"></i>
+
+            Refresh Blockchain
+
+        </button>
+
+
+        <button
+            class="action-button"
+            onclick="window.location.href='/mining'">
+
+            <i class="fa-solid fa-hammer"></i>
+
+            Mining
+
+        </button>
+
+
+        <button
+            class="action-button"
+            onclick="window.location.href='/transactions-page'">
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+            Transactions
+
+        </button>
+
+
+        <button
+            class="action-button"
+            onclick="window.location.href='/analysis'">
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            Analysis
+
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+async function loadNetworkStatus() {
+
+    try {
+
+        const response =
+            await fetch("/network-status");
+
+        const data =
+            await response.json();
+
+
+        const status =
+            document.getElementById(
+                "networkStatus"
+            );
+
+
+        if (data.success) {
+
+            status.innerText =
+                "ONLINE";
+
+            status.className =
+                "online";
+
+
+            document.getElementById(
+                "chainId"
+            ).innerText =
+                data.chain_id;
+
+
+            document.getElementById(
+                "latestBlock"
+            ).innerText =
+                data.latest_block;
+
+        }
+
+        else {
+
+            status.innerText =
+                "OFFLINE";
+
+            status.className =
+                "offline";
+
+        }
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "Network error:",
+            error
+        );
+
+        const status =
+            document.getElementById(
+                "networkStatus"
+            );
+
+        status.innerText =
+            "OFFLINE";
+
+        status.className =
+            "offline";
+
+    }
+
+}
+
+
+async function loadWallet() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/current-wallet"
+            );
+
+        const data =
+            await response.json();
+
+
+        if (data.success) {
+
+            document.getElementById(
+                "walletAddress"
+            ).innerText =
+                data.wallet_address;
+
+        }
+
+        else {
+
+            document.getElementById(
+                "walletAddress"
+            ).innerText =
+                "No quantum wallet generated.";
+
+        }
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "Wallet error:",
+            error
+        );
+
+    }
+
+}
+
+
+async function loadBalance() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/real-balance"
+            );
+
+        const data =
+            await response.json();
+
+
+        const balance =
+            document.getElementById(
+                "walletBalance"
+            );
+
+
+        if (data.success) {
+
+            balance.innerText =
+                Number(
+                    data.balance_eth
+                ).toFixed(8);
+
+        }
+
+        else {
+
+            balance.innerText =
+                "0.00000000";
+
+        }
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "Balance error:",
+            error
+        );
+
+    }
+
+}
+
+
+async function loadBlockchain() {
+
+    await loadNetworkStatus();
+
+    await loadWallet();
+
+    await loadBalance();
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/blockchain"
+            );
+
+        const data =
+            await response.json();
+
+
+        const container =
+            document.getElementById(
+                "blocksContainer"
+            );
+
+
+        const transactions =
+            document.getElementById(
+                "transactionContainer"
+            );
+
+
+        container.innerHTML = "";
+
+        transactions.innerHTML = "";
+
+
+        if (!data.success) {
+
+            container.innerHTML = `
+                <div class="empty">
+                    Unable to load blockchain.
+                    <br><br>
+                    ${data.message || ""}
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        const chain =
+            data.chain || [];
+
+
+        if (chain.length === 0) {
+
+            container.innerHTML = `
+                <div class="empty">
+                    No blocks available.
+                </div>
+            `;
+
+        }
+
+
+        chain.slice()
+            .reverse()
+            .forEach(
+                function(block) {
+
+                    const blockElement =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    blockElement.className =
+                        "block-card";
+
+
+                    const blockTransactions =
+                        block.transactions || [];
+
+
+                    blockElement.innerHTML = `
+
+                        <div class="block-header">
+
+                            <h3>
+
+                                <i class="fa-solid fa-cube"></i>
+
+                                Block
+
+                                <span class="block-number">
+                                    #${block.index}
+                                </span>
+
+                            </h3>
+
+                        </div>
+
+
+                        <div class="block-info">
+
+                            <div class="info-box">
+
+                                <strong>
+                                    Timestamp
+                                </strong>
+
+                                <span>
+                                    ${block.timestamp ?? "-"}
+                                </span>
+
+                            </div>
+
+
+                            <div class="info-box">
+
+                                <strong>
+                                    Transactions
+                                </strong>
+
+                                <span>
+                                    ${blockTransactions.length}
+                                </span>
+
+                            </div>
+
+
+                            <div class="info-box">
+
+                                <strong>
+                                    Previous Hash
+                                </strong>
+
+                                <span>
+                                    ${block.previous_hash ?? "-"}
+                                </span>
+
+                            </div>
+
+
+                            <div class="info-box">
+
+                                <strong>
+                                    Block Hash
+                                </strong>
+
+                                <span>
+                                    ${block.hash ?? "-"}
+                                </span>
+
+                            </div>
+
+
+                            <div class="info-box">
+
+                                <strong>
+                                    Nonce
+                                </strong>
+
+                                <span>
+                                    ${block.nonce ?? "-"}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+
+                    container.appendChild(
+                        blockElement
+                    );
+
+
+                    blockTransactions.forEach(
+                        function(tx) {
+
+                            const txElement =
+                                document.createElement(
+                                    "div"
+                                );
+
+
+                            txElement.className =
+                                "transaction-card";
+
+
+                            txElement.innerHTML = `
+
+                                <p>
+                                    <strong>
+                                        Sender:
+                                    </strong>
+                                    ${tx.sender ?? "-"}
+                                </p>
+
+                                <p>
+                                    <strong>
+                                        Receiver:
+                                    </strong>
+                                    ${tx.receiver ?? "-"}
+                                </p>
+
+                                <p>
+                                    <strong>
+                                        Amount:
+                                    </strong>
+                                    ${tx.amount ?? "-"}
+                                </p>
+
+                                <p>
+                                    <strong>
+                                        Timestamp:
+                                    </strong>
+                                    ${tx.timestamp ?? "-"}
+                                </p>
+
+                                <p>
+                                    <strong>
+                                        Signature:
+                                    </strong>
+
+                                    <span class="verified">
+                                        ${
+                                            tx.signature_verified
+                                                ? "✓ Verified"
+                                                : "Recorded"
+                                        }
+                                    </span>
+
+                                </p>
+
+                            `;
+
+
+                            transactions.appendChild(
+                                txElement
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        if (
+            transactions.children.length === 0
+        ) {
+
+            transactions.innerHTML = `
+                <div class="empty">
+                    No local blockchain transactions yet.
+                </div>
+            `;
+
+        }
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "Blockchain loading error:",
+            error
+        );
+
+
+        document.getElementById(
+            "blocksContainer"
+        ).innerHTML = `
+            <div class="empty">
+                ❌ Unable to load blockchain.
+                <br><br>
+                Make sure Flask is running.
+            </div>
+        `;
+
+    }
+
+}
+
+
+/* Initial load */
+loadBlockchain();
+
+
+/* Refresh every 5 seconds */
+setInterval(
+    loadBlockchain,
+    5000
+);
+
+</script>
+
+
+</body>
+
+</html>

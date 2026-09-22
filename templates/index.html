@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quantum Secure Blockchain</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Background -->
+
+    <div class="background">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <div class="logo">
+
+            <div class="logo-circle">
+
+                <i class="fa-solid fa-lock"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Quantum Secure Blockchain</h2>
+
+                <p>QRNG Based Secure Key Generation</p>
+
+            </div>
+
+        </div>
+
+        <ul>
+
+            <li><a href="/">Home</a></li>
+
+            <li><a href="/dashboard">Dashboard</a></li>
+
+            <li><a href="/transactions-page">Transactions</a></li>
+
+            <li><a href="/blockchain-page">Blockchain</a></li>
+
+            <li><a href="/mining">Mining</a></li>
+            
+            <li><a href="/analysis">Analysis</a></li>
+
+            <li><a href="/about">About</a></li>
+
+    </ul>
+
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero">
+
+        <h1>
+
+            Quantum Randomness-Based
+
+            <span>Secure Key Generation</span>
+
+        </h1>
+
+        <p>
+
+            Secure blockchain transactions using Quantum Random Number Generation (QRNG).
+
+        </p>
+
+        <button id="generateBtn">
+
+            <i class="fa-solid fa-bolt"></i>
+
+            Generate Quantum Key
+
+        </button>
+
+    </section>
+
+    <!-- Key Card -->
+
+    <section class="key-section">
+
+        <div class="key-card">
+
+            <h2>
+
+                <i class="fa-solid fa-lock"></i>
+
+                Generated Secure Key
+
+            </h2>
+
+            <p id="generatedKey">
+
+                Click "Generate Secure Key"
+
+            </p>
+
+            <div class="details">
+
+                <div>
+
+                    <i class="fa-solid fa-ruler"></i>
+
+                    <strong>Length :</strong>
+
+                    <span id="length">-</span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-microchip"></i>
+
+                    <strong>Algorithm :</strong>
+
+                    <span>Quantum RNG</span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <strong>Status :</strong>
+
+                    <span id="status">
+
+                        Waiting...
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button id="copyBtn">
+
+                <i class="fa-solid fa-copy"></i>
+
+                Copy Key
+
+            </button>
+
+        </div>
+
+    </section>
+    <section class="wallet-section">
+
+    <div class="wallet-card">
+
+        <h2>
+            👛 Blockchain Wallet
+        </h2>
+
+        <div class="wallet-box">
+
+            <h3>Private Key</h3>
+
+            <p id="privateKey">
+                Click Generate Quantum Key
+            </p>
+
+            <h3>Public Key</h3>
+
+            <p id="publicKey">
+                Waiting...
+            </p>
+
+            <h3>Wallet Address</h3>
+
+            <p id="walletAddress">
+                Waiting...
+            </p>
+
+        </div>
+
+    </div>
+
+    </section>
+    <!-- ================= BLOCKCHAIN ================= -->
+
+<section class="blockchain-section">
+
+    <div class="blockchain-card">
+
+        <h2>
+            ⛓ Blockchain Information
+        </h2>
+
+        <div class="block-item">
+
+            <p><strong>Block Number :</strong> <span id="blockNumber">1</span></p>
+
+            <p><strong>Timestamp :</strong> <span id="timestamp">Waiting...</span></p>
+
+            <p><strong>Previous Hash :</strong></p>
+
+            <div class="hash-box" id="previousHash">
+                Waiting...
+            </div>
+
+            <p><strong>Current Hash :</strong></p>
+
+            <div class="hash-box" id="currentHash">
+                Waiting...
+            </div>
+
+            <p><strong>Nonce :</strong> <span id="nonce">-</span></p>
+
+            <p><strong>Transactions :</strong> <span id="transactions">0</span></p>
+
+            <p><strong>Status :</strong>
+
+                <span id="blockStatus">
+                    Waiting...
+                </span>
+
+            </p>
+
+        </div>
+
+    </div>
+
+    </section>
+    <!-- Cards -->
+
+    <section class="cards">
+
+        <div class="card entropy">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-key"></i>
+
+            </div>
+
+            <h3>Entropy</h3>
+
+            <h2>99.99%</h2>
+
+            <p>Healthy</p>
+
+        </div>
+
+        <div class="card wallet">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-wallet"></i>
+
+            </div>
+
+            <h3>Wallet</h3>
+
+            <h2>Not Generated</h2>
+
+            <p>Waiting</p>
+
+        </div>
+
+        <div class="card blockchain">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-link"></i>
+
+            </div>
+
+            <h3>Blockchain</h3>
+
+            <h2>Connected</h2>
+
+            <p>Online</p>
+
+        </div>
+
+        <div class="card security">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+            </div>
+
+            <h3>Security</h3>
+
+            <h2>Protected</h2>
+
+            <p>Safe</p>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <i class="fa-solid fa-shield"></i>
+
+        Quantum Secure Blockchain |
+
+        Powered by QRNG Technology
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
